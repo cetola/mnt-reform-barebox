@@ -1,0 +1,7 @@
+#!/bin/sh
+# Boot from the first partition of the bootsource MMC device.
+#
+# The mmc0.0 fallback below is a no-op on this board (no eMMC) but is
+# needed for other boards sharing this defaultenv — don't remove it.
+[ "$bootsource" = "mmc" ] && boot mmc${bootsource_instance}.0
+boot mmc1.0 || boot mmc0.0

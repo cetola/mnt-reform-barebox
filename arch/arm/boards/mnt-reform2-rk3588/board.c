@@ -67,6 +67,11 @@ static const struct reform2_model reform_next_rk3588 = {
 	.shortname = "reform_next_rk3588",
 };
 
+static const struct reform2_model pocket_reform_radxa_cm5_rk3588s = {
+	.name = "MNT Pocket Reform with Radxa CM5 RK3588S2 Module",
+	.shortname = "pocket_reform_radxa_cm5_rk3588s",
+};
+
 static const struct of_device_id reform2_rk3588_of_match[] = {
 	{
 		.compatible = "mntre,reform2-rcore",
@@ -83,6 +88,10 @@ static const struct of_device_id reform2_rk3588_of_match[] = {
 	{
 		.compatible = "mntre,reform-next-rcore",
 		.data = &reform_next_rk3588,
+	},
+	{
+		.compatible = "mntre,pocket-reform-radxa-cm5",
+		.data = &pocket_reform_radxa_cm5_rk3588s,
 	},
 	{ /* sentinel */ },
 };

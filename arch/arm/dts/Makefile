@@ -266,7 +266,8 @@ lwl-$(CONFIG_MACH_MNT_REFORM2_RK3588) += \
 	rk3588-mnt-reform2.dtb.o \
 	rk3588-mnt-reform2-dsi.dtb.o \
 	rk3588-mnt-reform-next.dtb.o \
-	rk3588-mnt-pocket-reform.dtb.o
+	rk3588-mnt-pocket-reform.dtb.o \
+	rk3588s-mnt-pocket-reform-radxa-cm5.dtb.o
 lwl-$(CONFIG_MACH_VARISCITE_DT8MCUSTOMBOARD_IMX8MP) += imx8mp-var-dart-dt8mcustomboard.dtb.o
 lwl-$(CONFIG_MACH_TQMA93XX) += imx93-tqma9352-mba93xxca.dtb.o \
 			       imx93-tqma9352-mba93xxla.dtb.o

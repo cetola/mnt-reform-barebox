@@ -128,6 +128,7 @@ extern char __dtb_rk3588_mnt_reform2_start[];
 extern char __dtb_rk3588_mnt_reform2_dsi_start[];
 extern char __dtb_rk3588_mnt_pocket_reform_start[];
 extern char __dtb_rk3588_mnt_reform_next_start[];
+extern char __dtb_rk3588s_mnt_pocket_reform_radxa_cm5_start[];
 
 ENTRY_FUNCTION(start_rk3588_mnt_reform2, r0, r1, r2)
 {
@@ -149,4 +150,7 @@ ENTRY_FUNCTION(start_rk3588_mnt_reform_next, r0, r1, r2)
 	start_rk3588_mnt_reform_common(__dtb_rk3588_mnt_reform_next_start);
 }
 
-
+ENTRY_FUNCTION(start_rk3588s_mnt_pocket_reform_radxa_cm5, r0, r1, r2)
+{
+	start_rk3588_mnt_reform_common(__dtb_rk3588s_mnt_pocket_reform_radxa_cm5_start);
+}

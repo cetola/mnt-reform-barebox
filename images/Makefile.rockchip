@@ -58,3 +58,4 @@ $(call build_rockchip_image, CONFIG_MACH_MNT_REFORM2_RK3588, start_rk3588_mnt_re
 $(call build_rockchip_image, CONFIG_MACH_MNT_REFORM2_RK3588, start_rk3588_mnt_reform2_dsi, mnt-reform2-rk3588/sdram-init.bin, mnt-reform2-dsi-rk3588)
 $(call build_rockchip_image, CONFIG_MACH_MNT_REFORM2_RK3588, start_rk3588_mnt_pocket_reform, mnt-reform2-rk3588/sdram-init.bin, mnt-pocket-reform-rk3588)
 $(call build_rockchip_image, CONFIG_MACH_MNT_REFORM2_RK3588, start_rk3588_mnt_reform_next, mnt-reform2-rk3588/sdram-init.bin, mnt-reform-next-rk3588)
+$(call build_rockchip_image, CONFIG_MACH_MNT_REFORM2_RK3588, start_rk3588s_mnt_pocket_reform_radxa_cm5, mnt-reform2-rk3588/sdram-init.bin, mnt-pocket-reform-radxa-cm5-rk3588s)

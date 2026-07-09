@@ -10,6 +10,7 @@
 struct reform2_model {
 	const char *name;
 	const char *shortname;
+	bool has_disp_reset_env;
 };
 
 /* GPIO GPIO4_B3 = E11 = (4*32 + 8 + 3) = 139 */
@@ -43,6 +44,8 @@ static int reform2_rk3588_probe(struct device *dev)
 	gpio_set_value(USB_HUB_RESET, 1);
 
 	defaultenv_append_directory(defaultenv_mnt_reform2_rk3588);
+	if (model->has_disp_reset_env)
+		defaultenv_append_directory(defaultenv_mnt_pocket_reform_radxa_cm5);
 
 	return 0;
 }
@@ -70,6 +73,7 @@ static const struct reform2_model reform_next_rk3588 = {
 static const struct reform2_model pocket_reform_radxa_cm5_rk3588s = {
 	.name = "MNT Pocket Reform with Radxa CM5 RK3588S2 Module",
 	.shortname = "pocket_reform_radxa_cm5_rk3588s",
+	.has_disp_reset_env = true,
 };
 
 static const struct of_device_id reform2_rk3588_of_match[] = {

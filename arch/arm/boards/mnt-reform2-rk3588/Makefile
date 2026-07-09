@@ -2,3 +2,4 @@
 obj-y += board.o
 lwl-y += lowlevel.o
 bbenv-y += defaultenv-mnt-reform2-rk3588
+bbenv-y += defaultenv-mnt-pocket-reform-radxa-cm5

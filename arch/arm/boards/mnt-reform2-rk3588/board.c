@@ -11,10 +11,17 @@ struct reform2_model {
 	const char *name;
 	const char *shortname;
 	bool has_disp_reset_env;
+	int usb_hub_reset_gpio;
 };
 
-/* GPIO GPIO4_B3 = E11 = (4*32 + 8 + 3) = 139 */
-#define USB_HUB_RESET 139
+/* GPIO4_B3 = 4*32 + 8 + 3 = 139: RCORE's own board-to-board connector wires
+ * this SoC pin straight to a pin named USB_HUB_RESET. */
+#define USB_HUB_RESET_RCORE 139
+
+/* GPIO1_B2 = 1*32 + 8 + 2 = 42: on the CM4-standard connector Radxa CM5
+ * mates with, connector pin 44 ("GPIO10") drives RCM4's onboard hub reset,
+ * and CM5 wires that pin to GPIO1_B2, not GPIO4_B3 like RCORE. */
+#define USB_HUB_RESET_RADXA_CM5 42
 
 static int reform2_rk3588_probe(struct device *dev)
 {
@@ -38,10 +45,10 @@ static int reform2_rk3588_probe(struct device *dev)
 	rockchip_bbu_mmc_register("sd", bbu_flags_sd, "/dev/mmc1");
 
 	printf("[mnt-reform-series-rk3588] setup_usb()\n");
-	gpio_request(USB_HUB_RESET, "usb_hub_rst");
-	gpio_direction_output(USB_HUB_RESET, 0);
+	gpio_request(model->usb_hub_reset_gpio, "usb_hub_rst");
+	gpio_direction_output(model->usb_hub_reset_gpio, 0);
 	mdelay(10);
-	gpio_set_value(USB_HUB_RESET, 1);
+	gpio_set_value(model->usb_hub_reset_gpio, 1);
 
 	defaultenv_append_directory(defaultenv_mnt_reform2_rk3588);
 	if (model->has_disp_reset_env)
@@ -53,27 +60,32 @@ static int reform2_rk3588_probe(struct device *dev)
 static const struct reform2_model reform2_rk3588 = {
 	.name = "MNT Reform 2 with RCORE-RK3588 Module",
 	.shortname = "reform2_rk3588",
+	.usb_hub_reset_gpio = USB_HUB_RESET_RCORE,
 };
 
 static const struct reform2_model reform2_dsi_rk3588 = {
 	.name = "MNT Reform 2 with RCORE-DSI RK3588 Module",
 	.shortname = "reform2_dsi_rk3588",
+	.usb_hub_reset_gpio = USB_HUB_RESET_RCORE,
 };
 
 static const struct reform2_model pocket_reform_rk3588 = {
 	.name = "MNT Pocket Reform with RCORE RK3588 Module",
 	.shortname = "pocket_reform_rk3588",
+	.usb_hub_reset_gpio = USB_HUB_RESET_RCORE,
 };
 
 static const struct reform2_model reform_next_rk3588 = {
 	.name = "MNT Reform Next with RCORE RK3588 Module",
 	.shortname = "reform_next_rk3588",
+	.usb_hub_reset_gpio = USB_HUB_RESET_RCORE,
 };
 
 static const struct reform2_model pocket_reform_radxa_cm5_rk3588s = {
 	.name = "MNT Pocket Reform with Radxa CM5 RK3588S2 Module",
 	.shortname = "pocket_reform_radxa_cm5_rk3588s",
 	.has_disp_reset_env = true,
+	.usb_hub_reset_gpio = USB_HUB_RESET_RADXA_CM5,
 };
 
 static const struct of_device_id reform2_rk3588_of_match[] = {
